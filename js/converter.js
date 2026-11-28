@@ -100,7 +100,13 @@ Converter.renderer.checkbox = function (checked) {
 };
 
 Converter.renderer.table = function (header, body) {
-  return "[table]\n" + header + body + "[/table]\n";
+  let output = "[table]\n" + header + body + "[/table]\n";
+
+  if (Converter.style.addNewLineParagraph) {
+    output += "\n";
+  }
+
+  return output;
 };
 
 Converter.renderer.tablerow = function (content) {
