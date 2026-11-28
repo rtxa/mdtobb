@@ -114,7 +114,7 @@ Converter.renderer.tablerow = function (content) {
 };
 
 Converter.renderer.tablecell = function (content, flags) {
-  // BBCode table cells have no alignment option, so flags.align is ignored
+  // Steam's table BBCode has no cell alignment, so flags.align is ignored
   const tag = flags.header ? "th" : "td";
   content = content.replace(/\n/gm, " ").trim(); // Keep the cell on one line
   return "[" + tag + "]" + content + "[/" + tag + "]\n";
