@@ -99,6 +99,21 @@ Converter.renderer.checkbox = function (checked) {
   }
 };
 
+Converter.renderer.table = function (header, body) {
+  return "[table]\n" + header + body + "[/table]\n";
+};
+
+Converter.renderer.tablerow = function (content) {
+  return "[tr]\n" + content + "[/tr]\n";
+};
+
+Converter.renderer.tablecell = function (content, flags) {
+  // BBCode table cells have no alignment option, so flags.align is ignored
+  const tag = flags.header ? "th" : "td";
+  content = content.replace(/\n/gm, " ").trim(); // Keep the cell on one line
+  return "[" + tag + "]" + content + "[/" + tag + "]\n";
+};
+
 Converter.renderer.strong = function (text) {
   return "[b]" + text + "[/b]";
 };
